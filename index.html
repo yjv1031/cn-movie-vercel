@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Now Playing Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">TMDB Live Feed</p>
+    <h1>Now Playing</h1>
+    <p class="subtitle">Fresh picks from theaters right now.</p>
+
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Search movie title..." aria-label="Search movie title" />
+      <button id="reloadBtn" type="button">Reload</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="status" class="status" role="status" aria-live="polite">Loading movies...</p>
+    <section id="movieGrid" class="movie-grid" aria-label="Now playing movie list"></section>
+  </main>
+
+  <template id="movieCardTemplate">
+    <article class="movie-card">
+      <div class="poster-wrap">
+        <img class="poster" alt="" loading="lazy" />
+        <span class="vote-badge"></span>
+      </div>
+      <div class="card-content">
+        <h2 class="title"></h2>
+        <p class="meta"></p>
+        <p class="overview"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
